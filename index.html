@@ -1,0 +1,405 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Stonehouse | Mármores, Granitos, Quartzos e Superfícies Premium</title>
+  <meta name="description" content="Stonehouse: marmoraria premium especializada em mármores, granitos, quartzos e superfícies sob medida para cozinhas, banheiros, áreas gourmet e projetos corporativos." />
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=Playfair+Display:wght@600;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root{
+      --bg:#0b0b0c;
+      --bg2:#151414;
+      --card:#191816;
+      --gold:#c8a15a;
+      --gold2:#f2d59b;
+      --text:#f7f1e8;
+      --muted:#b7aca0;
+      --line:rgba(255,255,255,.12);
+      --white:#fff;
+      --green:#22c55e;
+      --shadow:0 24px 80px rgba(0,0,0,.38);
+      --radius:26px;
+    }
+    *{box-sizing:border-box;margin:0;padding:0}
+    html{scroll-behavior:smooth}
+    body{font-family:Inter,system-ui,-apple-system,Segoe UI,sans-serif;background:var(--bg);color:var(--text);overflow-x:hidden}
+    a{text-decoration:none;color:inherit}
+    img{max-width:100%;display:block}
+    .container{width:min(1180px,92%);margin:auto}
+    .marble-bg{position:fixed;inset:0;z-index:-2;background:
+      radial-gradient(circle at 15% 10%, rgba(200,161,90,.22), transparent 28%),
+      radial-gradient(circle at 85% 18%, rgba(255,255,255,.08), transparent 22%),
+      linear-gradient(135deg,#070707,#161514 42%,#0c0c0d);}
+    .marble-bg:after{content:"";position:absolute;inset:-30%;background:
+      linear-gradient(115deg, transparent 0 38%, rgba(255,255,255,.08) 39%, transparent 43%),
+      linear-gradient(35deg, transparent 0 45%, rgba(200,161,90,.12) 46%, transparent 49%),
+      linear-gradient(155deg, transparent 0 55%, rgba(255,255,255,.05) 56%, transparent 59%);
+      filter:blur(1px);opacity:.7;transform:rotate(-8deg)}
+    .topbar{background:#050505;border-bottom:1px solid var(--line);font-size:13px;color:var(--muted)}
+    .topbar .container{display:flex;justify-content:space-between;gap:18px;padding:10px 0;flex-wrap:wrap}
+    header{position:sticky;top:0;z-index:30;background:rgba(10,10,10,.78);backdrop-filter:blur(18px);border-bottom:1px solid var(--line)}
+    nav{display:flex;align-items:center;justify-content:space-between;padding:18px 0;gap:20px}
+    .logo{display:flex;align-items:center;gap:12px;font-weight:900;letter-spacing:.5px}
+    .logo-mark{width:42px;height:42px;border-radius:14px;background:linear-gradient(135deg,var(--gold),#7a5a24);display:grid;place-items:center;color:#111;font-weight:900;box-shadow:0 12px 30px rgba(200,161,90,.25)}
+    .logo small{display:block;color:var(--gold2);font-size:11px;letter-spacing:2.5px;margin-top:2px}
+    .menu{display:flex;gap:24px;color:var(--muted);font-size:14px;font-weight:600}
+    .menu a:hover{color:var(--gold2)}
+    .btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;border-radius:999px;padding:14px 21px;font-weight:800;border:1px solid transparent;transition:.25s;cursor:pointer}
+    .btn-primary{background:linear-gradient(135deg,var(--gold2),var(--gold));color:#19130a;box-shadow:0 16px 35px rgba(200,161,90,.25)}
+    .btn-primary:hover{transform:translateY(-2px);box-shadow:0 22px 45px rgba(200,161,90,.35)}
+    .btn-ghost{border-color:var(--line);color:var(--text);background:rgba(255,255,255,.04)}
+    .btn-ghost:hover{border-color:var(--gold);color:var(--gold2)}
+    .hero{position:relative;padding:90px 0 70px}
+    .hero-grid{display:grid;grid-template-columns:1.05fr .95fr;gap:48px;align-items:center}
+    .eyebrow{color:var(--gold2);font-weight:900;letter-spacing:3px;font-size:12px;text-transform:uppercase;margin-bottom:18px}
+    h1{font-family:'Playfair Display',serif;font-size:clamp(46px,7vw,84px);line-height:.94;letter-spacing:-2.2px;margin-bottom:24px}
+    h1 span{color:var(--gold2)}
+    .lead{font-size:18px;line-height:1.75;color:#ddd3c8;max-width:650px;margin-bottom:32px}
+    .hero-actions{display:flex;gap:14px;flex-wrap:wrap;margin-bottom:34px}
+    .stats{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;max-width:680px}
+    .stat{border:1px solid var(--line);background:rgba(255,255,255,.045);border-radius:20px;padding:18px;box-shadow:var(--shadow)}
+    .stat strong{font-size:28px;color:var(--gold2);display:block}.stat span{font-size:13px;color:var(--muted)}
+    .hero-card{position:relative;border-radius:36px;overflow:hidden;min-height:580px;border:1px solid rgba(255,255,255,.14);box-shadow:var(--shadow);background:
+      linear-gradient(180deg,rgba(0,0,0,.05),rgba(0,0,0,.65)),
+      url('https://images.unsplash.com/photo-1600566753190-17f0baa2a6c3?auto=format&fit=crop&w=1200&q=85') center/cover}
+    .floating{position:absolute;left:26px;right:26px;bottom:26px;background:rgba(10,10,10,.72);backdrop-filter:blur(20px);border:1px solid var(--line);border-radius:24px;padding:22px}
+    .floating h3{font-size:20px;margin-bottom:8px}.floating p{color:var(--muted);line-height:1.55;font-size:14px}
+    .seal{position:absolute;top:24px;right:24px;width:118px;height:118px;border-radius:50%;background:rgba(200,161,90,.92);color:#1a1207;display:grid;place-items:center;text-align:center;font-weight:900;font-size:13px;box-shadow:0 18px 40px rgba(0,0,0,.35);transform:rotate(8deg)}
+    section{padding:78px 0}.section-head{display:flex;justify-content:space-between;align-items:end;gap:30px;margin-bottom:34px}.section-head h2{font-family:'Playfair Display',serif;font-size:clamp(34px,5vw,56px);line-height:1;color:var(--text)}.section-head p{color:var(--muted);max-width:520px;line-height:1.7}
+    .cards{display:grid;grid-template-columns:repeat(4,1fr);gap:18px}.card{position:relative;overflow:hidden;background:linear-gradient(180deg,rgba(255,255,255,.07),rgba(255,255,255,.035));border:1px solid var(--line);border-radius:var(--radius);padding:26px;box-shadow:var(--shadow);transition:.35s}.card:before{content:"";position:absolute;inset:0;background:radial-gradient(circle at 20% 10%,rgba(242,213,155,.18),transparent 38%);opacity:0;transition:.35s}.card:hover{transform:translateY(-8px) scale(1.025);border-color:rgba(200,161,90,.58);background:linear-gradient(180deg,rgba(255,255,255,.095),rgba(255,255,255,.045))}.card:hover:before{opacity:1}.card>*{position:relative;z-index:1}.icon{width:48px;height:48px;border-radius:16px;background:rgba(200,161,90,.16);display:grid;place-items:center;color:var(--gold2);font-size:24px;margin-bottom:20px;transition:.3s}.card:hover .icon{transform:rotate(-4deg) scale(1.08);background:rgba(200,161,90,.25)}.card h3{font-size:19px;margin-bottom:10px}.card p{color:var(--muted);line-height:1.65;font-size:14px}.card-details{margin-top:14px;padding-top:14px;border-top:1px solid rgba(255,255,255,.10);max-height:0;opacity:0;overflow:hidden;transition:max-height .45s ease,opacity .35s ease}.card:hover .card-details{max-height:220px;opacity:1}.card-details span{display:block;color:#efe2cf;font-size:13px;line-height:1.6;margin-bottom:7px}.card-details b{color:var(--gold2)}.hover-hint{display:inline-flex;margin-top:12px;color:var(--gold2);font-size:12px;font-weight:800;letter-spacing:.6px;text-transform:uppercase}.card:hover .hover-hint{opacity:0;transform:translateY(-4px)}
+    .materials{display:grid;grid-template-columns:repeat(4,1fr);gap:18px}.material{min-height:300px;border-radius:30px;overflow:hidden;position:relative;border:1px solid var(--line);box-shadow:var(--shadow);background-size:cover;background-position:center;transition:.35s}.material:hover{transform:translateY(-8px) scale(1.025);border-color:rgba(200,161,90,.55)}.material:before{content:"";position:absolute;inset:0;background:linear-gradient(180deg,transparent 16%,rgba(0,0,0,.86))}.material:after{content:"";position:absolute;inset:0;background:radial-gradient(circle at 25% 20%,rgba(242,213,155,.22),transparent 36%);opacity:0;transition:.35s}.material:hover:after{opacity:1}.material div{position:absolute;z-index:2;left:22px;right:22px;bottom:22px;transition:.35s}.material:hover div{bottom:28px}.material h3{font-size:23px;margin-bottom:8px}.material p{font-size:14px;color:#d8cec2;line-height:1.5}.material small{display:block;max-height:0;opacity:0;overflow:hidden;color:#f1dfc5;line-height:1.55;font-size:13px;margin-top:10px;transition:max-height .45s ease,opacity .35s ease}.material:hover small{max-height:180px;opacity:1}.m1{background-image:url('https://images.unsplash.com/photo-1618220179428-22790b461013?auto=format&fit=crop&w=900&q=85')}.m2{background-image:url('https://images.unsplash.com/photo-1556909114-f6e7ad7d3136?auto=format&fit=crop&w=900&q=85')}.m3{background-image:url('https://images.unsplash.com/photo-1556911220-bff31c812dba?auto=format&fit=crop&w=900&q=85')}.m4{background-image:url('https://images.unsplash.com/photo-1600607687920-4e2a09cf159d?auto=format&fit=crop&w=900&q=85')}
+    .process{display:grid;grid-template-columns:1fr 1fr;gap:20px;position:relative}.process:before{content:"";position:absolute;left:24px;right:24px;top:50%;height:1px;background:linear-gradient(90deg,transparent,rgba(200,161,90,.35),transparent);pointer-events:none}.step{position:relative;display:flex;gap:20px;padding:24px;border-radius:24px;border:1px solid var(--line);background:linear-gradient(180deg,rgba(255,255,255,.06),rgba(255,255,255,.035));overflow:hidden;transition:.38s ease;box-shadow:var(--shadow)}.step:before{content:"";position:absolute;inset:0;background:radial-gradient(circle at 15% 15%,rgba(242,213,155,.22),transparent 38%);opacity:0;transition:.38s}.step:hover{transform:translateY(-8px) scale(1.018);border-color:rgba(200,161,90,.62);background:linear-gradient(180deg,rgba(255,255,255,.095),rgba(255,255,255,.045))}.step:hover:before{opacity:1}.step>*{position:relative;z-index:1}.num{flex:0 0 50px;height:50px;border-radius:50%;display:grid;place-items:center;background:var(--gold);color:#16100a;font-weight:900;box-shadow:0 0 0 rgba(242,213,155,0);transition:.35s}.step:hover .num{transform:scale(1.08);box-shadow:0 0 28px rgba(242,213,155,.35)}.step h3{margin-bottom:7px}.step p{color:var(--muted);line-height:1.6;font-size:14px}.step .time{display:inline-flex;align-items:center;gap:6px;margin:10px 0 0;padding:6px 10px;border-radius:999px;background:rgba(200,161,90,.14);color:var(--gold2);font-size:12px;font-weight:900}.step-details{max-height:0;opacity:0;overflow:hidden;margin-top:0;padding-top:0;border-top:1px solid rgba(255,255,255,.11);transition:max-height .5s ease,opacity .35s ease,margin-top .35s ease,padding-top .35s ease}.step:hover .step-details{max-height:210px;opacity:1;margin-top:14px;padding-top:14px}.step-details span{display:block;color:#efe2cf;font-size:13px;line-height:1.6;margin-bottom:7px}.step-details b{color:var(--gold2)}.step-link{display:inline-flex;margin-top:8px;color:var(--gold2);font-size:12px;font-weight:900;letter-spacing:.6px;text-transform:uppercase}.step:hover .step-link{filter:brightness(1.15)}
+    .portfolio{display:grid;grid-template-columns:1.2fr .8fr .8fr;grid-auto-rows:250px;gap:18px;overflow:visible}.work{position:relative;overflow:visible;border-radius:28px;border:1px solid var(--line);background-size:cover;background-position:center;box-shadow:var(--shadow);transition:.38s ease}.work:hover{transform:translateY(-8px) scale(1.018);border-color:rgba(200,161,90,.62);box-shadow:0 30px 70px rgba(0,0,0,.42);z-index:30}.work:after{content:"";position:absolute;inset:0;border-radius:inherit;background:linear-gradient(180deg,rgba(0,0,0,.05) 0%,rgba(0,0,0,.42) 42%,rgba(0,0,0,.9) 100%);transition:.38s}.work:hover:after{background:linear-gradient(180deg,rgba(0,0,0,.16) 0%,rgba(0,0,0,.55) 36%,rgba(0,0,0,.96) 100%)}.work:before{content:"";position:absolute;inset:0;border-radius:inherit;background:radial-gradient(circle at 20% 18%,rgba(242,213,155,.28),transparent 36%);opacity:0;z-index:1;transition:.38s}.work:hover:before{opacity:1}.work.large{grid-row:span 2}.work-content{position:absolute;z-index:2;left:22px;right:22px;bottom:20px;transition:.38s ease}.work:hover .work-content{bottom:26px}.work-title{display:block;font-weight:900;font-size:18px;margin-bottom:9px;color:var(--text)}.work-details{max-height:0;opacity:0;overflow:hidden;border-top:1px solid rgba(255,255,255,.14);padding-top:0;transition:max-height .48s ease,opacity .35s ease,padding-top .35s ease}.work:hover .work-details{max-height:420px;opacity:1;padding-top:12px;overflow:visible}.work-details p{color:#f0dfc9;font-size:13px;line-height:1.55;margin-bottom:8px}.work-tags{display:flex;gap:8px;flex-wrap:wrap;align-items:flex-start}.spec-chip{position:relative;appearance:none;border:1px solid rgba(242,213,155,.42);background:rgba(242,213,155,.92);color:#1c1309;border-radius:999px;padding:6px 10px;font-size:11px;font-weight:900;cursor:default;transition:.25s ease;box-shadow:0 8px 18px rgba(0,0,0,.18)}.spec-chip:hover{transform:translateY(-2px) scale(1.04);background:#fff1c7;border-color:rgba(255,255,255,.65);box-shadow:0 14px 30px rgba(0,0,0,.34)}.spec-chip .chip-desc{position:absolute;left:50%;bottom:calc(100% + 12px);width:260px;max-width:calc(100vw - 48px);z-index:80;opacity:0;visibility:hidden;transform:translate(-50%,8px);transition:.25s ease;text-align:left;background:rgba(14,16,18,.98);color:#f7ead3;border:1px solid rgba(242,213,155,.48);border-radius:16px;padding:14px 15px;line-height:1.45;font-size:12px;font-weight:600;box-shadow:0 24px 60px rgba(0,0,0,.58);backdrop-filter:blur(14px);white-space:normal;pointer-events:none}.spec-chip .chip-desc:after{content:"";position:absolute;left:50%;top:100%;transform:translateX(-50%);border:8px solid transparent;border-top-color:rgba(14,16,18,.98)}.spec-chip .chip-desc strong{display:block;color:var(--gold);font-size:12px;margin-bottom:6px;text-transform:uppercase;letter-spacing:.08em}.spec-chip .chip-desc small{display:block;color:#d8c7ad;font-size:11px;margin-top:7px}.spec-chip:hover .chip-desc{opacity:1;visibility:visible;transform:translate(-50%,0)}.w1{background-image:url('https://images.unsplash.com/photo-1600607687939-ce8a6c25118c?auto=format&fit=crop&w=1100&q=85')}.w2{background-image:url('https://images.unsplash.com/photo-1600566753086-00f18fb6b3ea?auto=format&fit=crop&w=900&q=85')}.w3{background-image:url('https://images.unsplash.com/photo-1600210492486-724fe5c67fb0?auto=format&fit=crop&w=900&q=85')}.w4{background-image:url('https://images.unsplash.com/photo-1600607687644-aac4c3eac7f4?auto=format&fit=crop&w=900&q=85')}.w5{background-image:url('https://images.unsplash.com/photo-1616046229478-9901c5536a45?auto=format&fit=crop&w=900&q=85')}
+    .quote{border-radius:36px;padding:44px;background:linear-gradient(135deg,rgba(200,161,90,.2),rgba(255,255,255,.05));border:1px solid rgba(200,161,90,.28);display:grid;grid-template-columns:1fr .9fr;gap:30px;align-items:center;box-shadow:var(--shadow)}.quote h2{font-family:'Playfair Display',serif;font-size:44px;line-height:1.05}.quote p{color:#e4d8c8;line-height:1.7;margin-top:15px}.form{background:rgba(8,8,8,.6);border:1px solid var(--line);border-radius:24px;padding:24px}.field{margin-bottom:13px}.field input,.field select,.field textarea{width:100%;padding:14px 15px;border-radius:14px;border:1px solid var(--line);background:rgba(255,255,255,.06);color:var(--text);outline:none}.field textarea{min-height:105px;resize:vertical}.field input:focus,.field select:focus,.field textarea:focus{border-color:var(--gold)}
+    .testimonials{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}.testimonial{background:rgba(255,255,255,.05);border:1px solid var(--line);border-radius:26px;padding:26px}.stars{color:var(--gold2);letter-spacing:2px;margin-bottom:14px}.testimonial p{color:#ddd3c8;line-height:1.65;margin-bottom:18px}.testimonial strong{display:block}.testimonial span{color:var(--muted);font-size:13px}
+    footer{padding:58px 0 28px;background:radial-gradient(circle at 50% 0%,rgba(201,163,96,.12),transparent 34%),#050505;border-top:1px solid var(--line);position:relative;overflow:hidden}.footer-premium{text-align:center;max-width:900px;margin:0 auto}.footer-line{height:1px;background:linear-gradient(90deg,transparent,rgba(201,163,96,.75),transparent);margin:0 auto 28px}.footer-line.bottom{margin:28px auto 0}.footer-brand{font-size:32px;letter-spacing:8px;font-weight:900;color:#fff;margin-bottom:8px}.footer-subtitle{color:var(--gold);font-weight:700;letter-spacing:.8px;margin-bottom:26px}.footer-contact{display:flex;justify-content:center;gap:18px;flex-wrap:wrap;margin:22px 0 26px}.footer-contact a{color:#f6efe4;text-decoration:none;border:1px solid rgba(201,163,96,.28);background:rgba(255,255,255,.04);border-radius:999px;padding:12px 18px;display:inline-flex;align-items:center;gap:9px;transition:.35s ease;box-shadow:0 10px 25px rgba(0,0,0,.22)}.footer-contact a:hover{transform:translateY(-4px);border-color:rgba(201,163,96,.8);background:rgba(201,163,96,.12);box-shadow:0 16px 36px rgba(201,163,96,.18)}.footer-contact .icon{display:inline-block;transition:.35s ease}.footer-contact a:hover .icon{transform:translateY(-2px) scale(1.18) rotate(-5deg)}.footer-address{color:#d8cec0;line-height:1.8;margin:18px 0}.footer-copy{color:#8d8274;font-size:14px;line-height:1.8;margin-top:22px}.dev-credit{margin-top:18px;color:#d7cabc;font-size:14px;line-height:1.7}.dev-credit strong{display:inline-block;font-size:16px;letter-spacing:2px;color:#fff;position:relative;overflow:hidden;vertical-align:middle}.dev-credit strong:after{content:"";position:absolute;top:0;left:-80%;width:45%;height:100%;background:linear-gradient(90deg,transparent,rgba(255,255,255,.85),transparent);transform:skewX(-22deg);opacity:0}.dev-credit:hover strong:after{animation:shine 1.1s ease}@keyframes shine{0%{left:-80%;opacity:0}20%{opacity:1}100%{left:130%;opacity:0}}.whats{position:fixed;right:22px;bottom:22px;z-index:40;width:62px;height:62px;border-radius:50%;display:grid;place-items:center;background:#25d366;color:#062d15;font-size:30px;font-weight:900;box-shadow:0 14px 35px rgba(37,211,102,.35);text-decoration:none;transition:.35s ease}.whats:hover{transform:translateY(-5px) scale(1.06)}.whats svg{width:34px;height:34px;fill:#062d15;display:block}.backtop{position:fixed;right:22px;bottom:94px;z-index:39;width:48px;height:48px;border-radius:50%;border:1px solid rgba(201,163,96,.42);background:rgba(10,10,10,.86);color:var(--gold);font-size:22px;display:grid;place-items:center;cursor:pointer;opacity:0;visibility:hidden;transform:translateY(12px);transition:.35s ease;box-shadow:0 14px 30px rgba(0,0,0,.35);backdrop-filter:blur(12px)}.backtop.show{opacity:1;visibility:visible;transform:translateY(0)}.backtop:hover{transform:translateY(-4px) rotate(-8deg);border-color:rgba(201,163,96,.9);box-shadow:0 18px 35px rgba(201,163,96,.16)}
+    @media(max-width:640px){.spec-chip .chip-desc{width:220px;font-size:11px;padding:12px}.work{overflow:visible}}
+    @media(max-width:980px){.hero-grid,.quote,.process{grid-template-columns:1fr}.cards,.materials,.testimonials,.footer-grid{grid-template-columns:1fr 1fr}.portfolio{grid-template-columns:1fr 1fr}.menu{display:none}.hero-card{min-height:450px}}
+    @media(max-width:640px){.cards,.materials,.testimonials,.footer-grid,.portfolio,.stats{grid-template-columns:1fr}.section-head{display:block}.section-head p{margin-top:14px}.topbar .container{display:none}.hero{padding-top:55px}.quote h2{font-size:34px}.btn{width:100%}.hero-actions{display:grid}.work.large{grid-row:span 1}.portfolio{grid-auto-rows:240px}}
+
+
+    /* V8 - Rodapé profissional em colunas, mantendo links clicáveis */
+    footer{padding:48px 0 26px;background:#050505;border-top:1px solid rgba(255,255,255,.08);position:relative;overflow:hidden}
+    footer:before{content:"";position:absolute;inset:0;background:radial-gradient(circle at 15% 0%,rgba(201,163,96,.08),transparent 30%),radial-gradient(circle at 85% 10%,rgba(255,255,255,.04),transparent 28%);pointer-events:none}
+    .footer-shell{position:relative;z-index:1}
+    .footer-grid{display:grid;grid-template-columns:1.35fr .85fr .9fr 1fr;gap:56px;align-items:start;padding-bottom:34px;border-bottom:1px solid rgba(255,255,255,.12)}
+    .footer-col h3{font-size:17px;color:#fff;margin:0 0 18px;font-weight:900;letter-spacing:.2px}
+    .footer-logo{font-size:20px;color:#fff;font-weight:950;letter-spacing:.4px;margin-bottom:16px}
+    .footer-desc,.footer-col p,.footer-col a{color:#cfc5b7;line-height:1.75;font-size:15px;text-decoration:none;display:block;margin:0 0 8px;transition:.3s ease}
+    .footer-col a:hover{color:#fff;transform:translateX(4px)}
+    .footer-contact-link{display:flex!important;gap:9px;align-items:flex-start;width:max-content;max-width:100%}
+    .footer-contact-link .icon{display:inline-block;transition:.35s ease;min-width:20px}
+    .footer-contact-link:hover .icon{transform:translateY(-2px) scale(1.18) rotate(-6deg)}
+    .footer-bottom{display:flex;align-items:center;justify-content:space-between;gap:28px;padding-top:22px;color:#8d8274;font-size:14px;line-height:1.6}
+    .dev-credit{margin:0;text-align:right;color:#8d8274;font-size:14px;line-height:1.65}
+    .dev-credit strong{display:inline-block;color:#d7cabc;font-size:14px;letter-spacing:1.1px;position:relative;overflow:hidden;vertical-align:middle;transition:.35s ease}
+    .dev-credit:hover strong{color:#fff;text-shadow:0 0 16px rgba(201,163,96,.38)}
+    .dev-credit strong:after{content:"";position:absolute;top:0;left:-85%;width:50%;height:100%;background:linear-gradient(90deg,transparent,rgba(255,255,255,.85),transparent);transform:skewX(-22deg);opacity:0}.dev-credit:hover strong:after{animation:shine 1.1s ease}
+    .footer-premium,.footer-line,.footer-brand,.footer-subtitle,.footer-contact,.footer-address,.footer-copy{all:unset}
+    @media(max-width:980px){.footer-grid{grid-template-columns:1fr 1fr;gap:34px}.footer-bottom{align-items:flex-start}.dev-credit{text-align:left}}
+    @media(max-width:640px){.footer-grid{grid-template-columns:1fr}.footer-bottom{display:block}.dev-credit{margin-top:14px;text-align:left}.footer-contact-link{width:auto}}
+
+
+    /* V10 - Contato limpo: sem rótulos, ícones alinhados e bloco mais compacto */
+    .footer-grid{grid-template-columns:1.25fr .78fr .88fr 1.18fr;gap:44px}
+    .footer-col .footer-contact-link{
+      display:grid!important;
+      grid-template-columns:38px minmax(0,1fr);
+      align-items:center;
+      column-gap:10px;
+      margin:0 0 7px;
+      width:100%;
+      max-width:390px;
+      line-height:1.35;
+      transform:none;
+    }
+    .footer-col .footer-contact-link:hover{transform:translateX(4px)}
+    .footer-col .footer-contact-link .contact-icon{
+      width:32px;
+      height:32px;
+      min-width:32px;
+      border-radius:11px;
+      display:flex;
+      align-items:center;
+      justify-content:center;
+      background:rgba(201,163,96,.18);
+      border:1px solid rgba(201,163,96,.2);
+      color:var(--gold2);
+      font-size:15px;
+      line-height:1;
+      margin:0;
+      transition:.3s ease;
+      box-shadow:inset 0 0 0 1px rgba(255,255,255,.03);
+    }
+    .footer-col .footer-contact-link:hover .contact-icon{
+      transform:translateY(-1px) scale(1.08);
+      background:rgba(201,163,96,.27);
+      border-color:rgba(201,163,96,.42);
+      box-shadow:0 10px 22px rgba(201,163,96,.12);
+    }
+    .footer-col .footer-contact-link .contact-icon svg{width:17px;height:17px;display:block;fill:currentColor}
+    .footer-col .footer-contact-link .contact-text{display:block;color:#ded5c8;font-weight:700;letter-spacing:.1px}
+    .footer-col .footer-contact-link .nowrap{white-space:nowrap}
+    @media(max-width:640px){.footer-col .footer-contact-link{max-width:100%;grid-template-columns:36px minmax(0,1fr)}.footer-col .footer-contact-link .nowrap{white-space:normal}}
+
+  </style>
+</head>
+<body>
+  <div class="marble-bg"></div>
+  <div class="topbar">
+    <div class="container">
+      <span>Atendimento: Segunda a Sexta, 8h às 18h • Sábado, 8h às 13h</span>
+      <span>WhatsApp: (11) 94924-0703 • contato@stonehouse.com.br</span>
+    </div>
+  </div>
+  <header>
+    <nav class="container">
+      <a class="logo" href="#home"><span class="logo-mark">SH</span><span>STONEHOUSE<small>Mármores • Granitos • Quartzos • Superfícies Premium</small></span></a>
+      <div class="menu">
+        <a href="#servicos">Serviços</a><a href="#materiais">Materiais</a><a href="#portfolio">Portfólio</a><a href="#processo">Processo</a><a href="#orcamento">Orçamento</a>
+      </div>
+      <a class="btn btn-primary" href="#orcamento">Solicitar Orçamento</a>
+    </nav>
+  </header>
+
+  <main id="home">
+    <section class="hero">
+      <div class="container hero-grid">
+        <div>
+          <div class="eyebrow">STONEHOUSE • Mármores • Granitos • Quartzos • Superfícies Premium</div>
+          <h1>Transformamos pedra em <span>arte</span> para ambientes sofisticados.</h1>
+          <p class="lead">A Stonehouse desenvolve bancadas, ilhas, lavatórios, escadas, painéis, áreas gourmet e peças sob medida com acabamento premium. Um site leve, moderno e direto, ideal para apresentar a empresa, gerar confiança e receber pedidos de orçamento sem custo alto de hospedagem.</p>
+          <div class="hero-actions">
+            <a class="btn btn-primary" href="#orcamento">Fazer orçamento agora</a>
+            <a class="btn btn-ghost" href="#portfolio">Ver projetos</a>
+          </div>
+          <div class="stats">
+            <div class="stat"><strong>18+</strong><span>anos de experiência</span></div>
+            <div class="stat"><strong>950+</strong><span>projetos entregues</span></div>
+            <div class="stat"><strong>100%</strong><span>sob medida</span></div>
+          </div>
+        </div>
+        <div class="hero-card">
+          <div class="seal">ACABAMENTO<br>PREMIUM</div>
+          <div class="floating">
+            <h3>Bancadas, cubas esculpidas e áreas gourmet</h3>
+            <p>Projetos personalizados para cozinhas, banheiros, salas comerciais, recepções, escadas, fachadas e espaços externos.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="servicos">
+      <div class="container">
+        <div class="section-head"><h2>Serviços sob medida</h2><p>Uma estrutura completa para atender desde pequenos acabamentos até projetos arquitetônicos de alto padrão.</p></div>
+        <div class="cards">
+          <div class="card">
+            <div class="icon">▰</div><h3>Bancadas e Pias</h3>
+            <p>Cozinhas, ilhas, lavanderias e áreas gourmet com medição técnica e instalação precisa.</p>
+            <span class="hover-hint">Ver detalhes</span>
+            <div class="card-details"><span><b>Ideal para:</b> cozinhas planejadas, cooktops, cubas embutidas e ilhas centrais.</span><span><b>Inclui:</b> recorte, acabamento de borda, furação e ajuste no local.</span></div>
+          </div>
+          <div class="card">
+            <div class="icon">◈</div><h3>Lavatórios</h3>
+            <p>Cubas esculpidas, nichos, soleiras e acabamentos elegantes para banheiros.</p>
+            <span class="hover-hint">Ver detalhes</span>
+            <div class="card-details"><span><b>Ideal para:</b> banheiros, lavabos, suítes e áreas de alto padrão.</span><span><b>Diferencial:</b> peça sob medida com visual contínuo, moderno e sofisticado.</span></div>
+          </div>
+          <div class="card">
+            <div class="icon">▤</div><h3>Escadas e Pisos</h3>
+            <p>Degraus, rodapés, soleiras e revestimentos com corte e paginação profissional.</p>
+            <span class="hover-hint">Ver detalhes</span>
+            <div class="card-details"><span><b>Ideal para:</b> escadas internas, halls, entradas, pisos e acabamentos finos.</span><span><b>Execução:</b> paginação, alinhamento dos veios e acabamento antiderrapante quando necessário.</span></div>
+          </div>
+          <div class="card">
+            <div class="icon">✦</div><h3>Projetos Comerciais</h3>
+            <p>Recepções, balcões, painéis e fachadas para empresas que buscam presença e sofisticação.</p>
+            <span class="hover-hint">Ver detalhes</span>
+            <div class="card-details"><span><b>Ideal para:</b> lojas, clínicas, escritórios, restaurantes e recepções corporativas.</span><span><b>Entrega:</b> projeto com aparência premium, resistência e acabamento profissional.</span></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="materiais">
+      <div class="container">
+        <div class="section-head"><h2>Materiais nobres</h2><p>Selecionamos a pedra ideal conforme estética, resistência, manutenção e uso do ambiente.</p></div>
+        <div class="materials">
+          <div class="material m1"><div><h3>Mármore</h3><p>Elegância natural para lavatórios, painéis, halls e ambientes sofisticados.</p><small>Mais indicado para áreas internas, lavabos, paredes decorativas e projetos que valorizam veios naturais e aparência nobre.</small></div></div>
+          <div class="material m2"><div><h3>Granito</h3><p>Resistência, ótimo custo-benefício e alta durabilidade para cozinhas e áreas externas.</p><small>Excelente para bancadas de cozinha, áreas gourmet, lavanderias e locais com uso intenso no dia a dia.</small></div></div>
+          <div class="material m3"><div><h3>Quartzo</h3><p>Visual moderno, variedade de cores e acabamento uniforme para bancadas premium.</p><small>Perfeito para quem busca padrão visual limpo, superfície sofisticada e combinação com marcenaria planejada.</small></div></div>
+          <div class="material m4"><div><h3>Quartzito</h3><p>Beleza marcante, veios naturais e excelente presença em projetos de alto padrão.</p><small>Material de forte impacto visual, muito utilizado em ilhas, painéis, mesas e ambientes assinados por arquitetos.</small></div></div>
+        </div>
+      </div>
+    </section>
+
+    <section id="portfolio">
+      <div class="container">
+        <div class="section-head"><h2>Portfólio de ambientes</h2><p>Inspirações para cozinhas, banheiros, áreas gourmet, salas e projetos corporativos.</p></div>
+        <div class="portfolio">
+          <div class="work large w1">
+            <div class="work-content"><span class="work-title">Cozinha com ilha em pedra</span><div class="work-details"><p>Projeto sob medida com ilha central, bancada de apoio e acabamento premium para integração entre cozinha e área social.</p><div class="work-tags"><span class="spec-chip">Ilha gourmet<span class="chip-desc"><strong>Ilha gourmet</strong>Integra cozinha e área social com uma superfície ampla, elegante e funcional para preparo, refeições e convivência.<small>Aplicação: cozinhas planejadas e áreas integradas.</small></span></span><span class="spec-chip">Alto padrão<span class="chip-desc"><strong>Alto padrão</strong>Combinação de pedra selecionada, acabamento refinado e instalação cuidadosa para valorizar o ambiente.<small>Diferencial: visual premium e maior valorização do imóvel.</small></span></span><span class="spec-chip">Medida técnica<span class="chip-desc"><strong>Medida técnica</strong>Levantamento preciso das dimensões no local para evitar improvisos e garantir encaixe perfeito das peças.<small>Resultado: projeto sob medida e instalação limpa.</small></span></span></div></div></div>
+          </div>
+          <div class="work w2">
+            <div class="work-content"><span class="work-title">Área gourmet</span><div class="work-details"><p>Bancadas resistentes para churrasqueira, pia e apoio, pensadas para uso frequente e fácil manutenção.</p><div class="work-tags"><span class="spec-chip">Churrasqueira<span class="chip-desc"><strong>Churrasqueira</strong>Bancadas e apoios pensados para áreas gourmet, com resistência para uso frequente e fácil limpeza.<small>Ideal para: pia, apoio lateral e balcão.</small></span></span><span class="spec-chip">Granito<span class="chip-desc"><strong>Granito</strong>Material resistente, versátil e muito indicado para ambientes de uso intenso, inclusive áreas externas cobertas.<small>Destaque: durabilidade e ótimo custo-benefício.</small></span></span></div></div></div>
+          </div>
+          <div class="work w3">
+            <div class="work-content"><span class="work-title">Lavatório premium</span><div class="work-details"><p>Cuba esculpida, nichos e painéis com visual sofisticado para lavabos, suítes e banheiros planejados.</p><div class="work-tags"><span class="spec-chip">Cuba esculpida<span class="chip-desc"><strong>Cuba esculpida</strong>Peça feita sob medida na própria pedra, criando um lavatório sofisticado, contínuo e personalizado.<small>Aplicação: lavabos, suítes e banheiros premium.</small></span></span><span class="spec-chip">Mármore<span class="chip-desc"><strong>Mármore</strong>Pedra natural com veios marcantes e aparência nobre, muito usada em projetos elegantes e autorais.<small>Destaque: beleza natural e acabamento sofisticado.</small></span></span></div></div></div>
+          </div>
+          <div class="work w4">
+            <div class="work-content"><span class="work-title">Escada revestida</span><div class="work-details"><p>Degraus, espelhos e acabamento lateral com paginação alinhada para valorizar entrada, halls e ambientes internos.</p><div class="work-tags"><span class="spec-chip">Escada<span class="chip-desc"><strong>Escada</strong>Revestimento de degraus, espelhos e patamares com paginação alinhada para um resultado mais imponente.<small>Aplicação: halls, áreas internas e entradas.</small></span></span><span class="spec-chip">Acabamento<span class="chip-desc"><strong>Acabamento</strong>Detalhes como polimento, boleado, meia esquadria e alinhamento elevam o padrão final da obra.<small>Diferencial: precisão visual e segurança.</small></span></span></div></div></div>
+          </div>
+          <div class="work w5">
+            <div class="work-content"><span class="work-title">Recepção corporativa</span><div class="work-details"><p>Balcões, painéis e superfícies corporativas com aparência elegante para clínicas, lojas, escritórios e recepções.</p><div class="work-tags"><span class="spec-chip">Comercial<span class="chip-desc"><strong>Comercial</strong>Soluções para recepções, clínicas, lojas e escritórios que precisam transmitir confiança logo na entrada.<small>Aplicação: balcões, painéis e bancadas.</small></span></span><span class="spec-chip">Premium<span class="chip-desc"><strong>Premium</strong>Materiais e acabamentos pensados para criar presença, sofisticação e identidade visual no ambiente corporativo.<small>Destaque: impacto visual e durabilidade.</small></span></span></div></div></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="processo">
+      <div class="container">
+        <div class="section-head"><h2>Processo transparente</h2><p>Da primeira conversa até a entrega final, você acompanha cada etapa com clareza.</p></div>
+        <div class="process">
+          <div class="step">
+            <div class="num">01</div>
+            <div>
+              <h3>Briefing e orçamento</h3>
+              <p>Entendemos o ambiente, medidas aproximadas, material desejado e prazo.</p>
+              <span class="time">⏱ Resposta em até 24h</span>
+              <div class="step-details">
+                <span><b>Como funciona:</b> avaliamos fotos, medidas iniciais, tipo de ambiente e expectativa de acabamento.</span>
+                <span><b>Objetivo:</b> orientar o cliente sobre material ideal, viabilidade e próxima etapa do projeto.</span>
+                <span class="step-link">Passe o mouse para ver os detalhes</span>
+              </div>
+            </div>
+          </div>
+          <div class="step">
+            <div class="num">02</div>
+            <div>
+              <h3>Medição técnica</h3>
+              <p>Conferimos medidas no local para garantir encaixe, corte e acabamento corretos.</p>
+              <span class="time">📐 Visita técnica agendada</span>
+              <div class="step-details">
+                <span><b>Como funciona:</b> nossa equipe valida medidas, pontos de apoio, recortes, cuba, cooktop e paginação.</span>
+                <span><b>Resultado:</b> reduzimos retrabalho e aumentamos a precisão na produção da peça sob medida.</span>
+                <span class="step-link">Etapa de precisão</span>
+              </div>
+            </div>
+          </div>
+          <div class="step">
+            <div class="num">03</div>
+            <div>
+              <h3>Produção e acabamento</h3>
+              <p>Executamos corte, polimento, bordas, furação e preparação da peça sob medida.</p>
+              <span class="time">🏭 Produção sob medida</span>
+              <div class="step-details">
+                <span><b>Acabamentos:</b> polido, escovado, meia esquadria, saia, frontão, nichos e recortes especiais.</span>
+                <span><b>Controle:</b> cada peça passa por conferência visual antes de seguir para instalação.</span>
+                <span class="step-link">Acabamento premium</span>
+              </div>
+            </div>
+          </div>
+          <div class="step">
+            <div class="num">04</div>
+            <div>
+              <h3>Instalação final</h3>
+              <p>Equipe especializada realiza a entrega, ajuste e limpeza técnica do projeto.</p>
+              <span class="time">✅ Conferência final</span>
+              <div class="step-details">
+                <span><b>Instalação:</b> posicionamento das peças, nivelamento, fixação, vedação e acabamento no local.</span>
+                <span><b>Entrega:</b> o cliente recebe orientação de limpeza, conservação e cuidados com a superfície.</span>
+                <span class="step-link">Entrega com garantia</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section>
+      <div class="container testimonials">
+        <div class="testimonial"><div class="stars">★★★★★</div><p>“O acabamento ficou impecável. A bancada mudou completamente a cozinha.”</p><strong>Mariana S.</strong><span>Projeto residencial</span></div>
+        <div class="testimonial"><div class="stars">★★★★★</div><p>“Atendimento rápido, explicaram os materiais e cumpriram o prazo combinado.”</p><strong>Ricardo A.</strong><span>Área gourmet</span></div>
+        <div class="testimonial"><div class="stars">★★★★★</div><p>“Serviço muito profissional. Medição, corte e instalação sem dor de cabeça.”</p><strong>Fernanda L.</strong><span>Lavatório esculpido</span></div>
+      </div>
+    </section>
+
+    <section id="orcamento">
+      <div class="container quote">
+        <div>
+          <div class="eyebrow">Orçamento personalizado</div>
+          <h2>Vamos transformar seu ambiente?</h2>
+          <p>Envie as informações do projeto e nossa equipe retorna com uma proposta. Você pode adaptar este formulário para enviar por WhatsApp, e-mail ou integração futura.</p>
+        </div>
+        <form class="form" onsubmit="sendWhatsApp(event)">
+          <div class="field"><input id="nome" required placeholder="Seu nome" /></div>
+          <div class="field"><input id="telefone" required placeholder="Telefone / WhatsApp" /></div>
+          <div class="field"><select id="tipo"><option>Bancada de cozinha</option><option>Lavatório / banheiro</option><option>Área gourmet</option><option>Escada / piso</option><option>Projeto comercial</option><option>Outro projeto</option></select></div>
+          <div class="field"><textarea id="mensagem" placeholder="Descreva medidas, material desejado e cidade..."></textarea></div>
+          <button class="btn btn-primary" style="width:100%" type="submit">Enviar pelo WhatsApp</button>
+        </form>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container footer-shell">
+      <div class="footer-grid">
+        <div class="footer-col">
+          <div class="footer-logo">STONEHOUSE</div>
+          <p class="footer-desc">Mármores, granitos, quartzos e superfícies premium para projetos residenciais e comerciais sob medida.</p>
+        </div>
+        <div class="footer-col">
+          <h3>Serviços</h3>
+          <a href="#servicos">Bancadas</a>
+          <a href="#servicos">Lavatórios</a>
+          <a href="#servicos">Escadas</a>
+          <a href="#servicos">Áreas gourmet</a>
+        </div>
+        <div class="footer-col">
+          <h3>Atendimento</h3>
+          <p>Segunda a Sexta: 8h às 18h</p>
+          <p>Sábado: 8h às 13h</p>
+        </div>
+        <div class="footer-col">
+          <h3>Contato</h3>
+          <a class="footer-contact-link" href="https://wa.me/5511949240703" target="_blank" aria-label="Abrir WhatsApp da Stonehouse"><span class="contact-icon" aria-hidden="true"><svg viewBox="0 0 32 32"><path d="M16.03 3C8.87 3 3.05 8.78 3.05 15.88c0 2.27.6 4.49 1.75 6.44L3 29l6.86-1.78a13.1 13.1 0 0 0 6.17 1.55c7.16 0 12.98-5.78 12.98-12.89S23.19 3 16.03 3zm0 23.58c-1.9 0-3.75-.51-5.38-1.47l-.39-.23-4.07 1.06 1.09-3.94-.26-.4a10.55 10.55 0 0 1-1.61-5.72c0-5.89 4.77-10.69 10.62-10.69 5.86 0 10.63 4.8 10.63 10.69 0 5.9-4.77 10.7-10.63 10.7zm5.82-8.01c-.32-.16-1.88-.92-2.17-1.03-.29-.1-.5-.16-.71.16-.21.31-.82 1.03-1 1.24-.18.21-.37.24-.69.08-.32-.16-1.34-.49-2.55-1.56-.94-.84-1.58-1.87-1.76-2.19-.18-.31-.02-.49.14-.65.14-.14.32-.37.47-.55.16-.18.21-.31.32-.52.11-.21.05-.39-.03-.55-.08-.16-.71-1.7-.97-2.33-.26-.61-.52-.53-.71-.54h-.61c-.21 0-.55.08-.84.39-.29.31-1.1 1.07-1.1 2.61s1.13 3.04 1.29 3.25c.16.21 2.22 3.37 5.38 4.72.75.32 1.34.51 1.8.65.76.24 1.45.21 1.99.13.61-.09 1.88-.76 2.14-1.5.26-.73.26-1.36.18-1.5-.08-.13-.29-.21-.61-.37z"/></svg></span><span class="contact-text nowrap">(11) 94924-0703</span></a>
+          <a class="footer-contact-link" href="mailto:contato@stonehouse.com.br" aria-label="Enviar e-mail para Stonehouse"><span class="contact-icon" aria-hidden="true">✉</span><span class="contact-text nowrap">contato@stonehouse.com.br</span></a>
+          <a class="footer-contact-link" href="https://maps.google.com/?q=Centro+Jandira+SP+06600-200" target="_blank" aria-label="Abrir endereço no Google Maps"><span class="contact-icon" aria-hidden="true">📍</span><span class="contact-text">Centro - Jandira - SP<br>CEP 06600-200</span></a>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <div>© 2026 Stonehouse. Todos os direitos reservados.</div>
+        <div class="dev-credit">Website desenvolvido por <strong>RBARROS</strong><br>Tecnologia • Design • Soluções Digitais</div>
+      </div>
+    </div>
+  </footer>
+  <button class="backtop" id="backTop" aria-label="Voltar ao topo">↑</button>
+  <a class="whats" href="https://wa.me/5511949240703" target="_blank" aria-label="WhatsApp"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M16.03 3C8.87 3 3.05 8.78 3.05 15.88c0 2.27.6 4.49 1.75 6.44L3 29l6.86-1.78a13.1 13.1 0 0 0 6.17 1.55c7.16 0 12.98-5.78 12.98-12.89S23.19 3 16.03 3zm0 23.58c-1.9 0-3.75-.51-5.38-1.47l-.39-.23-4.07 1.06 1.09-3.94-.26-.4a10.55 10.55 0 0 1-1.61-5.72c0-5.89 4.77-10.69 10.62-10.69 5.86 0 10.63 4.8 10.63 10.69 0 5.9-4.77 10.7-10.63 10.7zm5.82-8.01c-.32-.16-1.88-.92-2.17-1.03-.29-.1-.5-.16-.71.16-.21.31-.82 1.03-1 1.24-.18.21-.37.24-.69.08-.32-.16-1.34-.49-2.55-1.56-.94-.84-1.58-1.87-1.76-2.19-.18-.31-.02-.49.14-.65.14-.14.32-.37.47-.55.16-.18.21-.31.32-.52.11-.21.05-.39-.03-.55-.08-.16-.71-1.7-.97-2.33-.26-.61-.52-.53-.71-.54h-.61c-.21 0-.55.08-.84.39-.29.31-1.1 1.07-1.1 2.61s1.13 3.04 1.29 3.25c.16.21 2.22 3.37 5.38 4.72.75.32 1.34.51 1.8.65.76.24 1.45.21 1.99.13.61-.09 1.88-.76 2.14-1.5.26-.73.26-1.36.18-1.5-.08-.13-.29-.21-.61-.37z"/></svg></a>
+
+  <script>
+    function sendWhatsApp(e){
+      e.preventDefault();
+      const nome = document.getElementById('nome').value.trim();
+      const telefone = document.getElementById('telefone').value.trim();
+      const tipo = document.getElementById('tipo').value;
+      const mensagem = document.getElementById('mensagem').value.trim();
+      const texto = `Olá, meu nome é ${nome}. Gostaria de solicitar um orçamento para: ${tipo}. Meu telefone é ${telefone}. Detalhes: ${mensagem || 'Ainda vou enviar as medidas e fotos.'}`;
+      window.open(`https://wa.me/5511949240703?text=${encodeURIComponent(texto)}`, '_blank');
+    }
+
+    const backTop = document.getElementById('backTop');
+    window.addEventListener('scroll', () => {
+      if (window.scrollY > 520) backTop.classList.add('show');
+      else backTop.classList.remove('show');
+    });
+    backTop.addEventListener('click', () => {
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    });
+
+  </script>
+</body>
+</html>
